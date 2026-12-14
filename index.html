@@ -4,23 +4,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNLISTED 5502</title>
+<title>5502 — UNLISTED</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
     --bg:#210b0c;
+    --surface:#2b1011;
     --paper:#eee8dc;
     --muted:#a58d85;
     --line:#573031;
     --accent:#a33b3b;
+    --green:#a4bd91;
+    --red:#d77b72;
     --display:'Barlow Condensed',sans-serif;
     --mono:'IBM Plex Mono',monospace;
 }
 
-* {margin:0;padding:0;box-sizing:border-box}
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
 body {
     min-height:100vh;
@@ -35,427 +41,633 @@ body::before {
     position:fixed;
     inset:0;
     pointer-events:none;
-    z-index:20;
-    opacity:.1;
+    z-index:30;
+    opacity:.09;
     background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
 }
 
-button,input,textarea {font:inherit}
+button,input,textarea {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
 
 .frame {
     position:fixed;
-    inset:15px;
+    inset:5px;
     border:1px solid #492526;
     pointer-events:none;
-    z-index:5;
-}
-
-header {
-    position:absolute;
-    top:35px;
-    left:48px;
-    right:48px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    z-index:10;
-}
-
-.brand {
-    font-family:var(--display);
-    font-size:27px;
-    font-weight:800;
-    letter-spacing:2px;
-}
-
-.brand span {color:var(--muted)}
-
-.header-right {
-    color:var(--muted);
-    font-size:11px;
-    letter-spacing:2px;
-}
-
-footer {
-    position:fixed;
-    bottom:34px;
-    left:48px;
-    right:48px;
-    border-top:1px solid var(--line);
-    padding-top:15px;
-    color:var(--muted);
-    font-size:10px;
-    letter-spacing:2px;
-    z-index:10;
+    z-index:29;
 }
 
 .screen {
     display:none;
     min-height:100vh;
     width:100%;
-    padding:120px 9% 110px;
-    opacity:0;
-    transform:translateY(20px);
 }
 
 .screen.active {
     display:flex;
-    flex-direction:column;
-    justify-content:center;
-    animation:appear .65s cubic-bezier(.2,.8,.2,1) forwards;
+    animation:fadeIn .55s ease both;
 }
 
-@keyframes appear {
+@keyframes fadeIn {
+    from {opacity:0;transform:translateY(12px)}
     to {opacity:1;transform:translateY(0)}
 }
 
-@keyframes titleReveal {
-    to {transform:translateY(0)}
+@keyframes slideIn {
+    from {transform:translateX(100%);opacity:.5}
+    to {transform:translateX(0);opacity:1}
 }
 
-@keyframes cardReveal {
-    from {opacity:0;transform:translateY(18px)}
+@keyframes slideOut {
+    from {transform:translateX(0)}
+    to {transform:translateX(100%)}
+}
+
+@keyframes reveal {
+    from {opacity:0;transform:translateY(15px)}
     to {opacity:1;transform:translateY(0)}
 }
 
-.content {
-    width:100%;
-    max-width:1050px;
-    margin:auto;
-}
+/* LANDING */
 
-.hero {text-align:center}
-
-.hero-title {
-    font-family:var(--display);
-    font-size:clamp(150px,27vw,340px);
-    font-weight:900;
-    line-height:.8;
-    letter-spacing:-8px;
-    overflow:hidden;
-}
-
-.hero-title span {
-    display:inline-block;
-    transform:translateY(110%);
-    animation:titleReveal 1s cubic-bezier(.16,1,.3,1) .15s forwards;
-}
-
-.hero-line {
-    width:130px;
-    height:2px;
-    background:var(--accent);
-    margin:35px auto;
-}
-
-.primary-btn {
-    display:inline-flex;
+#welcome {
     align-items:center;
-    justify-content:space-between;
-    gap:45px;
-    padding:19px 28px;
-    min-width:210px;
+    justify-content:center;
+    text-align:center;
+}
+
+.landing-content {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:42px;
+}
+
+.landing-title {
+    font-family:var(--display);
+    font-size:clamp(170px,29vw,350px);
+    font-weight:900;
+    line-height:.78;
+    letter-spacing:-9px;
+    animation:reveal 1s cubic-bezier(.16,1,.3,1);
+}
+
+.enter-button {
+    min-width:200px;
+    padding:20px 30px;
     background:var(--paper);
     color:var(--bg);
     border:1px solid var(--paper);
     font-size:12px;
-    letter-spacing:4px;
-    cursor:pointer;
+    letter-spacing:5px;
     transition:.3s;
 }
 
-.primary-btn:hover {
+.enter-button:hover {
     background:transparent;
     color:var(--paper);
-    gap:60px;
+    letter-spacing:8px;
 }
 
-.primary-btn span:last-child {font-size:20px}
+/* IDENTIFICATION */
 
-.section-title {
+#identification,#adminLogin {
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+}
+
+.form-container {
+    width:100%;
+    max-width:650px;
+}
+
+.heading {
     font-family:var(--display);
-    font-size:clamp(65px,10vw,115px);
+    font-size:clamp(65px,10vw,110px);
+    line-height:.85;
     font-weight:900;
-    line-height:.9;
-    letter-spacing:-2px;
-    margin-bottom:25px;
+    margin-bottom:30px;
 }
 
 .description {
-    color:#d1bcb1;
-    font-size:17px;
-    line-height:1.7;
-    max-width:600px;
+    color:#c6aea4;
+    font-size:16px;
+    line-height:1.8;
     margin-bottom:40px;
 }
 
 .field-label {
     display:block;
-    color:var(--paper);
-    font-size:12px;
+    font-size:11px;
     letter-spacing:3px;
     margin-bottom:13px;
 }
 
-.input-wrap input,
-.input-wrap textarea {
+.field {
     width:100%;
     background:transparent;
     border:0;
-    border-bottom:2px solid #8c5b56;
-    outline:none;
+    border-bottom:2px solid #80534f;
     color:var(--paper);
-    padding:18px 0;
+    padding:17px 0;
     font-size:17px;
-    resize:vertical;
+    outline:none;
 }
 
-.input-wrap textarea {min-height:100px}
+.field:focus {
+    border-color:var(--paper);
+}
 
-input::placeholder,textarea::placeholder {color:#987d76}
+.field::placeholder {
+    color:#947b74;
+}
 
-.form-actions {
+.actions {
     display:flex;
     justify-content:space-between;
-    align-items:center;
     gap:12px;
     margin-top:35px;
 }
 
-.back-btn,.submit-btn {
-    padding:18px 25px;
-    font-size:12px;
+.primary,.secondary {
+    padding:17px 24px;
+    font-size:11px;
     letter-spacing:3px;
-    cursor:pointer;
     transition:.25s;
 }
 
-.back-btn {
+.primary {
+    background:var(--paper);
+    color:var(--bg);
+    border:1px solid var(--paper);
+}
+
+.primary:hover {
+    background:transparent;
+    color:var(--paper);
+}
+
+.secondary {
     background:transparent;
     border:1px solid var(--line);
     color:var(--paper);
 }
 
-.back-btn:hover {background:var(--paper);color:var(--bg)}
-
-.submit-btn {
+.secondary:hover {
     background:var(--paper);
     color:var(--bg);
-    border:1px solid var(--paper);
 }
-
-.submit-btn:hover {background:transparent;color:var(--paper)}
 
 .status {
-    margin-top:20px;
-    color:#d1bcb1;
-    font-size:12px;
-    min-height:18px;
+    min-height:20px;
+    margin-top:18px;
+    color:#d4aaa0;
+    font-size:11px;
+    line-height:1.6;
 }
 
-.panel {
+/* GIGS PAGE */
+
+#marketplace {
+    display:none;
+    flex-direction:column;
+}
+
+#marketplace.active {
+    display:flex;
+}
+
+.topbar {
+    min-height:65px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 4%;
+}
+
+.logo {
+    font-family:var(--display);
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span {
+    color:var(--muted);
+}
+
+.user-controls {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.user-name {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.small-button {
+    background:transparent;
+    color:var(--paper);
+    border:1px solid var(--line);
+    padding:11px 15px;
+    font-size:10px;
+    letter-spacing:2px;
+    transition:.2s;
+}
+
+.small-button:hover {
+    background:var(--paper);
+    color:var(--bg);
+}
+
+.market-content {
     width:100%;
     max-width:1050px;
-    margin:auto;
+    margin:75px auto 100px;
+    padding:0 25px;
 }
 
-.panel-top {
+.market-heading {
     display:flex;
-    justify-content:space-between;
     align-items:end;
+    justify-content:space-between;
     gap:20px;
-    border-bottom:1px solid var(--line);
     padding-bottom:25px;
-    margin-bottom:35px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:30px;
 }
 
-.panel-title {
+.market-heading h1 {
     font-family:var(--display);
-    font-size:clamp(65px,9vw,105px);
+    font-size:clamp(65px,9vw,100px);
     font-weight:900;
     line-height:.85;
 }
 
-.panel-subtitle {
+.market-heading p {
     color:var(--muted);
-    font-size:11px;
+    font-size:10px;
     letter-spacing:2px;
     margin-top:12px;
 }
 
-.grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-
-.gig-card {
-    border:1px solid var(--line);
-    background:#2b1011;
-    overflow:hidden;
-    animation:cardReveal .5s both;
-    transition:border-color .25s,transform .25s;
-}
-
-.gig-card:hover {
-    border-color:#a16a64;
-    transform:translateY(-4px);
-}
-
-.gig-image {
-    width:100%;
-    height:175px;
-    object-fit:cover;
-    display:block;
-    background:#170708;
-}
-
-.gig-placeholder {
-    height:175px;
+.gig-list {
     display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#190809;
-    color:#8f5552;
-    font-family:var(--display);
-    font-size:65px;
-    font-weight:900;
+    flex-direction:column;
+    gap:13px;
 }
 
-.gig-body {padding:22px}
+.gig-row {
+    border:1px solid var(--line);
+    background:var(--surface);
+    padding:23px 25px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    gap:20px;
+    animation:reveal .4s ease both;
+    transition:border-color .25s;
+}
 
-.gig-name {
+.gig-row:hover {
+    border-color:#a16a64;
+}
+
+.gig-info h2 {
     font-family:var(--display);
-    font-size:34px;
+    font-size:32px;
     font-weight:800;
     text-transform:uppercase;
 }
 
-.gig-description {
+.gig-info p {
     color:#bba59b;
     font-size:12px;
-    line-height:1.8;
-    margin:12px 0 20px;
+    line-height:1.7;
+    margin-top:6px;
     white-space:pre-wrap;
 }
 
-.reward {
-    border-top:1px solid var(--line);
-    padding-top:16px;
-    color:var(--paper);
-    font-size:13px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+.gig-right {
+    text-align:right;
+    min-width:140px;
 }
 
-.reward strong {
-    font-family:var(--display);
-    font-size:32px;
+.gig-reward {
     color:#e6c9a5;
+    font-family:var(--display);
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:10px;
 }
 
-.gig-action {
-    width:100%;
-    margin-top:18px;
-    padding:14px;
+.gig-button {
+    padding:12px 17px;
     background:var(--paper);
     color:var(--bg);
     border:1px solid var(--paper);
-    cursor:pointer;
-    font-size:11px;
+    font-size:10px;
     letter-spacing:2px;
 }
 
-.gig-action:hover {
+.gig-button:hover {
     background:transparent;
     color:var(--paper);
 }
 
 .empty {
-    border:1px dashed var(--line);
     padding:65px 20px;
-    text-align:center;
+    border:1px dashed var(--line);
     color:var(--muted);
-    font-size:12px;
+    text-align:center;
+    font-size:11px;
     letter-spacing:2px;
 }
 
-.admin-layout {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:35px;
+/* ADMIN SIDEBAR */
+
+.admin-toggle {
+    position:fixed;
+    right:0;
+    top:45%;
+    z-index:15;
+    background:var(--paper);
+    color:var(--bg);
+    border:0;
+    padding:18px 13px;
+    writing-mode:vertical-rl;
+    font-size:10px;
+    letter-spacing:3px;
+    display:none;
 }
 
-.admin-box {
-    background:#2b1011;
-    border:1px solid var(--line);
-    padding:25px;
+.admin-toggle.visible {
+    display:block;
 }
 
-.admin-box h3 {
-    font-family:var(--display);
-    font-size:35px;
-    margin-bottom:25px;
-}
-
-.admin-field {margin-bottom:22px}
-
-.admin-field input,.admin-field textarea {
-    width:100%;
+.admin-sidebar {
+    position:fixed;
+    z-index:25;
+    right:0;
+    top:0;
+    height:100vh;
+    width:min(470px,100%);
     background:#1b0809;
-    border:1px solid var(--line);
-    color:var(--paper);
-    padding:15px;
-    outline:none;
-    font-size:13px;
+    border-left:1px solid #68403e;
+    padding:30px;
+    overflow-y:auto;
+    transform:translateX(100%);
+    visibility:hidden;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s;
 }
 
-.admin-field textarea {min-height:95px;resize:vertical}
-
-.admin-field input:focus,.admin-field textarea:focus {
-    border-color:#a16a64;
+.admin-sidebar.open {
+    transform:translateX(0);
+    visibility:visible;
 }
 
-.admin-field input[type=file] {font-size:11px}
-
-.admin-list-item {
+.sidebar-header {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:12px;
+    padding-bottom:22px;
     border-bottom:1px solid var(--line);
-    padding:16px 0;
+    margin-bottom:30px;
+}
+
+.sidebar-header h2 {
+    font-family:var(--display);
+    font-size:42px;
+}
+
+.close-button {
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--paper);
+    padding:10px 14px;
+}
+
+.admin-section {
+    margin-bottom:35px;
+}
+
+.admin-section h3 {
+    font-family:var(--display);
+    font-size:29px;
+    margin-bottom:20px;
+}
+
+.admin-input {
+    width:100%;
+    background:#2b1011;
+    border:1px solid var(--line);
+    color:var(--paper);
+    padding:14px;
+    margin-bottom:15px;
+    outline:none;
     font-size:12px;
 }
 
-.delete-btn {
-    background:transparent;
-    border:1px solid #814040;
-    color:#d98b83;
-    padding:9px 12px;
-    cursor:pointer;
+.admin-input:focus {
+    border-color:#a16a64;
+}
+
+.admin-input::placeholder {
+    color:#a58d85;
+}
+
+.admin-input[type=file] {
     font-size:10px;
 }
 
-.delete-btn:hover {background:#692323;color:white}
+textarea.admin-input {
+    min-height:90px;
+    resize:vertical;
+}
 
-.admin-actions {
+.admin-item {
     display:flex;
-    justify-content:flex-end;
-    margin-top:30px;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+}
+
+.admin-item small {
+    display:block;
+    color:var(--muted);
+    margin-top:6px;
+}
+
+.delete-button,.verify-button,.reject-button {
+    background:transparent;
+    padding:9px 11px;
+    font-size:10px;
+    border:1px solid;
+}
+
+.delete-button,.reject-button {
+    color:var(--red);
+    border-color:#814040;
+}
+
+.verify-button {
+    color:var(--green);
+    border-color:#56714d;
+}
+
+.report-card {
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:15px;
+    margin-bottom:12px;
+}
+
+.report-card p {
+    color:#c6aea4;
+    font-size:11px;
+    line-height:1.8;
+    margin:10px 0;
+    overflow-wrap:anywhere;
+}
+
+.report-actions {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.admin-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:24;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.admin-overlay.visible {
+    opacity:1;
+    visibility:visible;
+}
+
+/* MODALS */
+
+.modal-overlay {
+    position:fixed;
+    inset:0;
+    z-index:40;
+    background:rgba(0,0,0,.8);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-overlay.open {
+    display:flex;
+    animation:fadeIn .25s ease;
+}
+
+.modal {
+    background:#250d0e;
+    border:1px solid #68403e;
+    width:100%;
+    max-width:540px;
+    max-height:85vh;
+    overflow-y:auto;
+    padding:30px;
+}
+
+.modal h2 {
+    font-family:var(--display);
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.modal p {
+    color:#c6aea4;
+    font-size:12px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.modal-actions {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:25px;
+}
+
+.payout-ready {
+    color:var(--green);
+    border-color:#56714d;
 }
 
 @media(max-width:700px) {
-    header {left:28px;right:28px;top:28px}
-    footer {left:28px;right:28px;bottom:27px}
-    .screen {padding:110px 8% 100px}
-    .hero-title {font-size:clamp(140px,35vw,230px);letter-spacing:-5px}
-    .admin-layout {grid-template-columns:1fr}
-    .panel-top {align-items:flex-start;flex-direction:column}
-    .section-title {font-size:76px}
-    .form-actions {flex-wrap:wrap}
-    .back-btn,.submit-btn {padding:16px}
+    .topbar {
+        padding:0 20px;
+        min-height:60px;
+    }
+
+    .market-content {
+        margin:45px auto 80px;
+        padding:0 18px;
+    }
+
+    .market-heading {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .gig-row {
+        grid-template-columns:1fr;
+        padding:20px;
+    }
+
+    .gig-right {
+        text-align:left;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+    }
+
+    .gig-reward {
+        margin:0;
+    }
+
+    .user-name {
+        display:none;
+    }
+
+    .admin-sidebar {
+        padding:22px;
+    }
+
+    .landing-title {
+        font-size:clamp(150px,35vw,250px);
+    }
+
+    .heading {
+        font-size:75px;
+    }
+
+    .actions {
+        flex-wrap:wrap;
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -471,36 +683,25 @@ input::placeholder,textarea::placeholder {color:#987d76}
 
 <div class="frame"></div>
 
-<header>
-    <div class="brand">UNLISTED <span>/ 5502</span></div>
-    <div class="header-right">5502</div>
-</header>
-
-<main>
-
 <section class="screen active" id="welcome">
-    <div class="content hero">
-        <h1 class="hero-title"><span>5502</span></h1>
-        <div class="hero-line"></div>
-        <button class="primary-btn" onclick="navigate('identification')">
-            <span>ENTER</span><span>↗</span>
-        </button>
+    <div class="landing-content">
+        <h1 class="landing-title">5502</h1>
+        <button class="enter-button" onclick="showScreen('identification')">ENTER ↗</button>
     </div>
 </section>
 
 <section class="screen" id="identification">
-    <div class="content">
-        <h2 class="section-title">IDENTIFICATION.</h2>
-        <p class="description">Before proceeding, provide your Discord username for identification purposes.</p>
+    <div class="form-container">
+        <h1 class="heading">IDENTIFICATION.</h1>
+        <p class="description">Provide your Discord username to continue.</p>
 
         <form id="usernameForm">
             <label class="field-label" for="username">DISCORD USERNAME</label>
-            <div class="input-wrap">
-                <input id="username" placeholder="Enter username..." maxlength="40" autocomplete="off" required>
-            </div>
-            <div class="form-actions">
-                <button type="button" class="back-btn" onclick="navigate('welcome')">← RETURN</button>
-                <button class="submit-btn" type="submit">CONTINUE ↗</button>
+            <input class="field" id="username" maxlength="40" placeholder="Enter username..." required>
+
+            <div class="actions">
+                <button class="secondary" type="button" onclick="showScreen('welcome')">← RETURN</button>
+                <button class="primary" type="submit">CONTINUE ↗</button>
             </div>
             <div class="status" id="usernameStatus"></div>
         </form>
@@ -508,291 +709,581 @@ input::placeholder,textarea::placeholder {color:#987d76}
 </section>
 
 <section class="screen" id="adminLogin">
-    <div class="content">
-        <h2 class="section-title">ADMIN ACCESS.</h2>
+    <div class="form-container">
+        <h1 class="heading">ADMIN ACCESS.</h1>
         <p class="description">Enter your administrator password.</p>
+
         <form id="adminForm">
-            <label class="field-label" for="adminPassword">PASSWORD</label>
-            <div class="input-wrap">
-                <input id="adminPassword" type="password" placeholder="Enter password..." required>
+            <label class="field-label" for="password">PASSWORD</label>
+            <input class="field" id="password" type="password" placeholder="Enter password..." required>
+
+            <div class="actions">
+                <button class="secondary" type="button" onclick="showScreen('identification')">← RETURN</button>
+                <button class="primary" type="submit">AUTHORIZE ↗</button>
             </div>
-            <div class="form-actions">
-                <button type="button" class="back-btn" onclick="navigate('identification')">← RETURN</button>
-                <button class="submit-btn" type="submit">AUTHORIZE ↗</button>
-            </div>
-            <div class="status" id="adminStatus"></div>
+            <div class="status" id="loginStatus"></div>
         </form>
     </div>
 </section>
 
-<section class="screen" id="gigs">
-    <div class="panel">
-        <div class="panel-top">
-            <div>
-                <h2 class="panel-title">AVAILABLE GIGS.</h2>
-                <p class="panel-subtitle">SELECT AN ASSIGNMENT</p>
-            </div>
-            <button class="back-btn" onclick="navigate('welcome')">EXIT ↗</button>
+<section class="screen" id="marketplace">
+    <header class="topbar">
+        <div class="logo">UNLISTED <span>/ 5502</span></div>
+
+        <div class="user-controls">
+            <span class="user-name" id="displayUsername"></span>
+            <button class="small-button" onclick="changeUsername()">CHANGE USER</button>
+            <button class="small-button" onclick="logout()">EXIT ↗</button>
         </div>
-        <div class="grid" id="gigGrid"></div>
-    </div>
+    </header>
+
+    <main class="market-content">
+        <div class="market-heading">
+            <div>
+                <h1>AVAILABLE GIGS.</h1>
+                <p>SELECT AN ASSIGNMENT</p>
+            </div>
+        </div>
+
+        <div class="gig-list" id="gigList"></div>
+    </main>
+
+    <button class="admin-toggle" id="adminToggle" onclick="toggleAdmin()">ADMIN PANEL</button>
 </section>
 
-<section class="screen" id="admin">
-    <div class="panel">
-        <div class="panel-top">
-            <div>
-                <h2 class="panel-title">CONTROL PANEL.</h2>
-                <p class="panel-subtitle">GIG MANAGEMENT</p>
-            </div>
-            <button class="back-btn" onclick="navigate('welcome')">LOG OUT ↗</button>
-        </div>
+<div class="admin-overlay" id="adminOverlay" onclick="toggleAdmin()"></div>
 
-        <div class="admin-layout">
-            <div class="admin-box">
-                <h3>CREATE GIG</h3>
-                <form id="gigForm">
-                    <div class="admin-field">
-                        <label class="field-label" for="gigName">GIG NAME</label>
-                        <input id="gigName" maxlength="70" placeholder="Enter gig name" required>
-                    </div>
-
-                    <div class="admin-field">
-                        <label class="field-label" for="gigDescription">DESCRIPTION</label>
-                        <textarea id="gigDescription" maxlength="1000" placeholder="Describe the assignment..." required></textarea>
-                    </div>
-
-                    <div class="admin-field">
-                        <label class="field-label" for="gigReward">ROBUX REWARD</label>
-                        <input id="gigReward" type="number" min="1" max="1000000" placeholder="500" required>
-                    </div>
-
-                    <div class="admin-field">
-                        <label class="field-label" for="gigImage">GIG IMAGE</label>
-                        <input id="gigImage" type="file" accept="image/png,image/jpeg,image/webp">
-                    </div>
-
-                    <button class="submit-btn" type="submit" id="publishButton">PUBLISH GIG ↗</button>
-                    <div class="status" id="gigStatus"></div>
-                </form>
-            </div>
-
-            <div class="admin-box">
-                <h3>MANAGE GIGS</h3>
-                <div id="adminGigList"></div>
-            </div>
-        </div>
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+        <h2>CONTROL.</h2>
+        <button class="close-button" onclick="toggleAdmin()">✕</button>
     </div>
-</section>
 
-</main>
+    <div class="admin-section">
+        <h3>CREATE ASSIGNMENT</h3>
 
-<footer>UNLISTED — 5502</footer>
+        <form id="createGigForm">
+            <input class="admin-input" id="gigName" placeholder="Gig name" maxlength="70" required>
+            <textarea class="admin-input" id="gigDescription" placeholder="Assignment description" maxlength="1000" required></textarea>
+            <input class="admin-input" id="gigReward" type="number" min="1" max="1000000" placeholder="Robux reward" required>
+            <button class="primary" type="submit">PUBLISH GIG ↗</button>
+            <div class="status" id="createStatus"></div>
+        </form>
+    </div>
+
+    <div class="admin-section">
+        <h3>ASSIGNMENTS</h3>
+        <div id="adminGigList"></div>
+    </div>
+
+    <div class="admin-section">
+        <h3>SUBMITTED REPORTS</h3>
+        <div id="adminReports"></div>
+    </div>
+
+    <div class="admin-section">
+        <h3>PAYOUT REQUESTS</h3>
+        <div id="adminPayouts"></div>
+    </div>
+
+    <button class="secondary" onclick="adminLogout()">LOG OUT OF ADMIN</button>
+</aside>
+
+<div class="modal-overlay" id="taskModal">
+    <div class="modal">
+        <h2>SUBMIT REPORT.</h2>
+        <p id="taskModalDescription"></p>
+
+        <form id="reportForm">
+            <label class="field-label" for="reportText">COMPLETION REPORT / PROOF LINK</label>
+            <textarea class="admin-input" id="reportText" placeholder="Describe what you completed and provide proof..." required maxlength="2000"></textarea>
+
+            <input type="hidden" id="reportGigId">
+
+            <div class="modal-actions">
+                <button class="secondary" type="button" onclick="closeModal('taskModal')">CANCEL</button>
+                <button class="primary" type="submit">SUBMIT ↗</button>
+            </div>
+            <div class="status" id="reportStatus"></div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="payoutModal">
+    <div class="modal">
+        <h2>REQUEST PAYOUT.</h2>
+        <p>Your task has been verified. Provide your Roblox username or Game Pass link for payout processing.</p>
+
+        <form id="payoutForm">
+            <label class="field-label" for="payoutDetails">ROBLOX USERNAME / GAME PASS LINK</label>
+            <input class="admin-input" id="payoutDetails" placeholder="Enter username or Game Pass URL" maxlength="300" required>
+
+            <input type="hidden" id="payoutReportId">
+
+            <div class="modal-actions">
+                <button class="secondary" type="button" onclick="closeModal('payoutModal')">CANCEL</button>
+                <button class="primary" type="submit">SUBMIT PAYOUT ↗</button>
+            </div>
+            <div class="status" id="payoutStatus"></div>
+        </form>
+    </div>
+</div>
 
 <script>
-const screens = [
-    'welcome',
-    'identification',
-    'adminLogin',
-    'gigs',
-    'admin'
-];
+const ADMIN_USER = 'se.is';
+const ADMIN_PASSWORD = 'unlsei@55';
 
-let currentUser = '';
-let isAdmin = false;
-let gigs = JSON.parse(localStorage.getItem('unlisted_gigs') || '[]');
+const KEYS = {
+    gigs:'u5502_gigs',
+    reports:'u5502_reports',
+    payouts:'u5502_payouts',
+    username:'u5502_username',
+    admin:'u5502_admin_session'
+};
 
-const $ = id => document.getElementById(id);
+let username = localStorage.getItem(KEYS.username) || '';
+let isAdmin = sessionStorage.getItem(KEYS.admin) === 'true';
+let activeGig = null;
 
-function navigate(target) {
-    const current = $(screens.find(id => $(id).classList.contains('active')));
-
-    if (!current || !screens.includes(target)) return;
-
-    current.classList.remove('active');
-
-    setTimeout(() => {
-        screens.forEach(id => $(id).classList.remove('active'));
-        $(target).classList.add('active');
-
-        if (target === 'identification') {
-            setTimeout(() => $('username').focus(), 400);
-        }
-
-        if (target === 'adminLogin') {
-            setTimeout(() => $('adminPassword').focus(), 400);
-        }
-
-        if (target === 'gigs') renderGigs();
-        if (target === 'admin') renderAdmin();
-    }, 100);
-}
-
-function saveGigs() {
-    localStorage.setItem('unlisted_gigs', JSON.stringify(gigs));
-}
-
-$('usernameForm').addEventListener('submit', event => {
-    event.preventDefault();
-
-    currentUser = $('username').value.trim();
-
-    if (currentUser.length < 2) {
-        $('usernameStatus').textContent = 'ENTER A VALID USERNAME.';
-        return;
-    }
-
-    if (currentUser.toLowerCase() === 'se.is') {
-        navigate('adminLogin');
-    } else {
-        isAdmin = false;
-        navigate('gigs');
-    }
-});
-
-$('adminForm').addEventListener('submit', event => {
-    event.preventDefault();
-
-    if ($('adminPassword').value === 'unlsei@55') {
-        isAdmin = true;
-        $('adminPassword').value = '';
-        $('adminStatus').textContent = '';
-        navigate('admin');
-    } else {
-        $('adminStatus').textContent = 'INVALID PASSWORD.';
-    }
-});
-
-$('gigForm').addEventListener('submit', async event => {
-    event.preventDefault();
-
-    if (!isAdmin) return;
-
-    const name = $('gigName').value.trim();
-    const description = $('gigDescription').value.trim();
-    const reward = Number($('gigReward').value);
-    const file = $('gigImage').files[0];
-
-    if (!name || !description || !Number.isSafeInteger(reward) || reward < 1 || reward > 1000000) {
-        $('gigStatus').textContent = 'CHECK YOUR GIG DETAILS.';
-        return;
-    }
-
-    if (file && (!file.type.startsWith('image/') || file.size > 1024 * 1024)) {
-        $('gigStatus').textContent = 'IMAGE MUST BE 1 MB OR LESS.';
-        return;
-    }
-
-    const button = $('publishButton');
-    button.disabled = true;
-    button.textContent = 'PUBLISHING...';
-
+function read(key) {
     try {
-        let image = '';
-
-        if (file) {
-            image = await new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        gigs.unshift({
-            id: crypto.randomUUID(),
-            name,
-            description,
-            reward,
-            image
-        });
-
-        saveGigs();
-        $('gigForm').reset();
-        $('gigStatus').textContent = 'GIG PUBLISHED.';
-        renderAdmin();
+        return JSON.parse(localStorage.getItem(key) || '[]');
     } catch {
-        $('gigStatus').textContent = 'COULD NOT PROCESS IMAGE.';
-    } finally {
-        button.disabled = false;
-        button.textContent = 'PUBLISH GIG ↗';
+        return [];
     }
-});
-
-function renderGigs() {
-    const grid = $('gigGrid');
-
-    if (!gigs.length) {
-        grid.innerHTML = '<div class="empty">NO ASSIGNMENTS AVAILABLE.</div>';
-        return;
-    }
-
-    grid.innerHTML = gigs.map(gig => `
-        <article class="gig-card">
-            ${gig.image
-                ? `<img class="gig-image" src="${gig.image}" alt="">`
-                : `<div class="gig-placeholder">5502</div>`}
-            <div class="gig-body">
-                <h3 class="gig-name">${escapeHTML(gig.name)}</h3>
-                <p class="gig-description">${escapeHTML(gig.description)}</p>
-                <div class="reward">
-                    <span>REWARD</span>
-                    <strong>${gig.reward.toLocaleString('en-US')} R$</strong>
-                </div>
-                <button class="gig-action" onclick="requestGig('${gig.id}')">VIEW ASSIGNMENT ↗</button>
-            </div>
-        </article>
-    `).join('');
 }
 
-function renderAdmin() {
-    const list = $('adminGigList');
-
-    if (!gigs.length) {
-        list.innerHTML = '<div class="empty">NO GIGS CREATED.</div>';
-        return;
-    }
-
-    list.innerHTML = gigs.map(gig => `
-        <div class="admin-list-item">
-            <div>
-                <strong>${escapeHTML(gig.name)}</strong><br>
-                <span style="color:#a58d85">${gig.reward.toLocaleString('en-US')} R$</span>
-            </div>
-            <button class="delete-btn" onclick="deleteGig('${gig.id}')">DELETE</button>
-        </div>
-    `).join('');
+function write(key,value) {
+    localStorage.setItem(key,JSON.stringify(value));
 }
 
-function deleteGig(id) {
-    if (!isAdmin) return;
-    if (!confirm('Delete this gig?')) return;
+let gigs = read(KEYS.gigs);
+let reports = read(KEYS.reports);
+let payouts = read(KEYS.payouts);
 
-    gigs = gigs.filter(gig => gig.id !== id);
-    saveGigs();
-    renderAdmin();
-}
-
-function requestGig(id) {
-    const gig = gigs.find(item => item.id === id);
-    if (!gig) return;
-
-    alert(
-        'ASSIGNMENT: ' + gig.name +
-        '\n\nREWARD: ' + gig.reward + ' ROBUX' +
-        '\n\nDiscord username: ' + currentUser +
-        '\n\nContact the organisation to arrange this assignment.'
-    );
+function refreshData() {
+    gigs = read(KEYS.gigs);
+    reports = read(KEYS.reports);
+    payouts = read(KEYS.payouts);
 }
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
+    return String(value).replace(/[&<>"']/g,char=>({
         '&':'&amp;',
         '<':'&lt;',
         '>':'&gt;',
         '"':'&quot;',
         "'":'&#39;'
     })[char]);
+}
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    if(id === 'marketplace') {
+        refreshData();
+        renderMarketplace();
+        updateAdminAccess();
+    }
+}
+
+function updateAdminAccess() {
+    document.getElementById('adminToggle').classList.toggle('visible',isAdmin);
+}
+
+function updateUsernameDisplay() {
+    document.getElementById('displayUsername').textContent = username;
+}
+
+document.getElementById('usernameForm').addEventListener('submit',event=>{
+    event.preventDefault();
+
+    const entered = document.getElementById('username').value.trim();
+
+    if(entered.length < 2) {
+        document.getElementById('usernameStatus').textContent = 'ENTER A VALID USERNAME.';
+        return;
+    }
+
+    username = entered;
+    localStorage.setItem(KEYS.username,username);
+
+    if(username.toLowerCase() === ADMIN_USER) {
+        showScreen('adminLogin');
+    } else {
+        isAdmin = false;
+        sessionStorage.removeItem(KEYS.admin);
+        showScreen('marketplace');
+    }
+});
+
+document.getElementById('adminForm').addEventListener('submit',event=>{
+    event.preventDefault();
+
+    const password = document.getElementById('password').value;
+
+    if(username.toLowerCase() === ADMIN_USER && password === ADMIN_PASSWORD) {
+        isAdmin = true;
+        sessionStorage.setItem(KEYS.admin,'true');
+        document.getElementById('password').value = '';
+        document.getElementById('loginStatus').textContent = '';
+        showScreen('marketplace');
+    } else {
+        document.getElementById('loginStatus').textContent = 'INVALID PASSWORD.';
+    }
+});
+
+function changeUsername() {
+    const next = prompt('Enter your new Discord username:',username);
+
+    if(next === null) return;
+
+    const clean = next.trim();
+
+    if(clean.length < 2 || clean.length > 40) {
+        alert('Please enter a valid username.');
+        return;
+    }
+
+    username = clean;
+    localStorage.setItem(KEYS.username,username);
+
+    if(username.toLowerCase() !== ADMIN_USER) {
+        isAdmin = false;
+        sessionStorage.removeItem(KEYS.admin);
+        closeAdmin();
+    }
+
+    updateUsernameDisplay();
+    updateAdminAccess();
+    renderMarketplace();
+}
+
+function logout() {
+    closeAdmin();
+    showScreen('welcome');
+}
+
+function adminLogout() {
+    isAdmin = false;
+    sessionStorage.removeItem(KEYS.admin);
+    closeAdmin();
+    updateAdminAccess();
+    showScreen('welcome');
+}
+
+function toggleAdmin() {
+    if(!isAdmin) return;
+
+    const sidebar = document.getElementById('adminSidebar');
+    const overlay = document.getElementById('adminOverlay');
+
+    const open = !sidebar.classList.contains('open');
+
+    sidebar.classList.toggle('open',open);
+    overlay.classList.toggle('visible',open);
+
+    if(open) renderAdmin();
+}
+
+function closeAdmin() {
+    document.getElementById('adminSidebar').classList.remove('open');
+    document.getElementById('adminOverlay').classList.remove('visible');
+}
+
+function renderMarketplace() {
+    refreshData();
+    updateUsernameDisplay();
+
+    const list = document.getElementById('gigList');
+
+    if(!gigs.length) {
+        list.innerHTML = '<div class="empty">NO ASSIGNMENTS AVAILABLE.</div>';
+        return;
+    }
+
+    list.innerHTML = gigs.map((gig,index)=>{
+        const report = reports.find(r=>r.gigId===gig.id && r.username===username);
+        const approved = report && report.status === 'approved';
+        const rejected = report && report.status === 'rejected';
+        const submitted = report && report.status === 'pending';
+        const payout = report && payouts.find(p=>p.reportId===report.id);
+
+        let action = '';
+
+        if(approved) {
+            action = payout
+                ? `<button class="gig-button" disabled>PAYOUT ${escapeHTML(payout.status.toUpperCase())}</button>`
+                : `<button class="gig-button" onclick="openPayout('${report.id}')">REQUEST PAYOUT ↗</button>`;
+        } else if(submitted) {
+            action = '<button class="gig-button" disabled>REPORT UNDER REVIEW</button>';
+        } else if(rejected) {
+            action = `<button class="gig-button" onclick="openReport('${gig.id}')">RESUBMIT REPORT ↗</button>`;
+        } else {
+            action = `<button class="gig-button" onclick="openReport('${gig.id}')">SUBMIT COMPLETION ↗</button>`;
+        }
+
+        return `
+        <article class="gig-row" style="animation-delay:${index*0.05}s">
+            <div class="gig-info">
+                <h2>${escapeHTML(gig.name)}</h2>
+                <p>${escapeHTML(gig.description)}</p>
+                ${submitted?'<p style="color:#d5bd8d">REPORT SUBMITTED — AWAITING REVIEW</p>':''}
+                ${approved?'<p style="color:#a4bd91">TASK VERIFIED — PAYOUT AVAILABLE</p>':''}
+                ${rejected?'<p style="color:#d77b72">REPORT REJECTED — YOU MAY RESUBMIT</p>':''}
+            </div>
+            <div class="gig-right">
+                <div class="gig-reward">${Number(gig.reward).toLocaleString('en-US')} R$</div>
+                ${action}
+            </div>
+        </article>`;
+    }).join('');
+}
+
+function openReport(gigId) {
+    activeGig = gigs.find(g=>g.id===gigId);
+    if(!activeGig) return;
+
+    document.getElementById('taskModalDescription').textContent =
+        'Assignment: '+activeGig.name+'. Submit a completion report and proof for administrator verification.';
+
+    document.getElementById('reportGigId').value = gigId;
+    document.getElementById('reportText').value = '';
+    document.getElementById('reportStatus').textContent = '';
+    openModal('taskModal');
+}
+
+document.getElementById('reportForm').addEventListener('submit',event=>{
+    event.preventDefault();
+
+    const gigId = document.getElementById('reportGigId').value;
+    const text = document.getElementById('reportText').value.trim();
+
+    if(!text || !username) return;
+
+    refreshData();
+
+    const existing = reports.findIndex(r=>r.gigId===gigId && r.username===username);
+
+    const report = {
+        id:crypto.randomUUID(),
+        gigId,
+        username,
+        text,
+        status:'pending',
+        createdAt:new Date().toISOString()
+    };
+
+    if(existing >= 0) {
+        if(reports[existing].status === 'pending' || reports[existing].status === 'approved') {
+            document.getElementById('reportStatus').textContent = 'REPORT ALREADY SUBMITTED.';
+            return;
+        }
+        reports[existing] = report;
+    } else {
+        reports.push(report);
+    }
+
+    write(KEYS.reports,reports);
+    closeModal('taskModal');
+    renderMarketplace();
+});
+
+function openPayout(reportId) {
+    const report = reports.find(r=>r.id===reportId && r.username===username);
+
+    if(!report || report.status !== 'approved') return;
+
+    document.getElementById('payoutReportId').value = reportId;
+    document.getElementById('payoutDetails').value = '';
+    document.getElementById('payoutStatus').textContent = '';
+    openModal('payoutModal');
+}
+
+document.getElementById('payoutForm').addEventListener('submit',event=>{
+    event.preventDefault();
+
+    const reportId = document.getElementById('payoutReportId').value;
+    const details = document.getElementById('payoutDetails').value.trim();
+
+    if(details.length < 3) {
+        document.getElementById('payoutStatus').textContent = 'ENTER VALID PAYOUT DETAILS.';
+        return;
+    }
+
+    refreshData();
+
+    const report = reports.find(r=>r.id===reportId && r.username===username && r.status==='approved');
+
+    if(!report) return;
+
+    if(payouts.some(p=>p.reportId===reportId)) {
+        document.getElementById('payoutStatus').textContent = 'PAYOUT ALREADY REQUESTED.';
+        return;
+    }
+
+    payouts.push({
+        id:crypto.randomUUID(),
+        reportId,
+        username,
+        details,
+        status:'pending',
+        createdAt:new Date().toISOString()
+    });
+
+    write(KEYS.payouts,payouts);
+    closeModal('payoutModal');
+    renderMarketplace();
+});
+
+function renderAdmin() {
+    if(!isAdmin) return;
+
+    refreshData();
+
+    const gigList = document.getElementById('adminGigList');
+
+    gigList.innerHTML = gigs.length ? gigs.map(gig=>`
+        <div class="admin-item">
+            <div>${escapeHTML(gig.name)}<small>${Number(gig.reward).toLocaleString('en-US')} R$</small></div>
+            <button class="delete-button" onclick="deleteGig('${gig.id}')">DELETE</button>
+        </div>
+    `).join('') : '<div class="empty">NO GIGS.</div>';
+
+    const reportList = document.getElementById('adminReports');
+
+    reportList.innerHTML = reports.length ? reports.slice().reverse().map(report=>{
+        const gig = gigs.find(g=>g.id===report.gigId);
+        return `
+        <div class="report-card">
+            <strong>${escapeHTML(report.username)}</strong>
+            <p>ASSIGNMENT: ${escapeHTML(gig ? gig.name : 'Deleted gig')}</p>
+            <p>${escapeHTML(report.text)}</p>
+            <p>STATUS: ${escapeHTML(report.status.toUpperCase())}</p>
+            ${report.status==='pending'?`
+            <div class="report-actions">
+                <button class="verify-button" onclick="reviewReport('${report.id}','approved')">VERIFY</button>
+                <button class="reject-button" onclick="reviewReport('${report.id}','rejected')">REJECT</button>
+            </div>`:''}
+        </div>`;
+    }).join('') : '<div class="empty">NO REPORTS.</div>';
+
+    const payoutList = document.getElementById('adminPayouts');
+
+    payoutList.innerHTML = payouts.length ? payouts.slice().reverse().map(payout=>`
+        <div class="report-card">
+            <strong>${escapeHTML(payout.username)}</strong>
+            <p>${escapeHTML(payout.details)}</p>
+            <p>STATUS: ${escapeHTML(payout.status.toUpperCase())}</p>
+            ${payout.status==='pending'?`
+            <div class="report-actions">
+                <button class="verify-button" onclick="updatePayout('${payout.id}','paid')">MARK PAID</button>
+                <button class="reject-button" onclick="updatePayout('${payout.id}','rejected')">REJECT</button>
+            </div>`:''}
+        </div>
+    `).join('') : '<div class="empty">NO PAYOUT REQUESTS.</div>';
+}
+
+document.getElementById('createGigForm').addEventListener('submit',event=>{
+    event.preventDefault();
+
+    if(!isAdmin) return;
+
+    const name = document.getElementById('gigName').value.trim();
+    const description = document.getElementById('gigDescription').value.trim();
+    const reward = Number(document.getElementById('gigReward').value);
+
+    if(!name || !description || !Number.isSafeInteger(reward) || reward<1 || reward>1000000) {
+        document.getElementById('createStatus').textContent = 'CHECK YOUR DETAILS.';
+        return;
+    }
+
+    refreshData();
+
+    gigs.unshift({
+        id:crypto.randomUUID(),
+        name,
+        description,
+        reward,
+        createdAt:new Date().toISOString()
+    });
+
+    write(KEYS.gigs,gigs);
+    document.getElementById('createGigForm').reset();
+    document.getElementById('createStatus').textContent = 'GIG PUBLISHED.';
+    renderAdmin();
+});
+
+function deleteGig(id) {
+    if(!isAdmin || !confirm('Delete this assignment?')) return;
+
+    refreshData();
+    gigs = gigs.filter(g=>g.id!==id);
+    write(KEYS.gigs,gigs);
+    renderAdmin();
+}
+
+function reviewReport(id,status) {
+    if(!isAdmin) return;
+
+    refreshData();
+
+    const report = reports.find(r=>r.id===id);
+    if(!report || report.status!=='pending') return;
+
+    report.status = status;
+    report.reviewedAt = new Date().toISOString();
+
+    write(KEYS.reports,reports);
+    renderAdmin();
+    renderMarketplace();
+}
+
+function updatePayout(id,status) {
+    if(!isAdmin) return;
+
+    refreshData();
+
+    const payout = payouts.find(p=>p.id===id);
+    if(!payout || payout.status!=='pending') return;
+
+    payout.status = status;
+    payout.updatedAt = new Date().toISOString();
+
+    write(KEYS.payouts,payouts);
+    renderAdmin();
+    renderMarketplace();
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+}
+
+document.addEventListener('keydown',event=>{
+    if(event.key==='Escape') {
+        closeModal('taskModal');
+        closeModal('payoutModal');
+        closeAdmin();
+    }
+});
+
+if(username) {
+    document.getElementById('username').value = username;
+}
+
+if(isAdmin && username.toLowerCase() === ADMIN_USER) {
+    showScreen('marketplace');
+} else {
+    isAdmin = false;
+    sessionStorage.removeItem(KEYS.admin);
 }
 </script>
 
