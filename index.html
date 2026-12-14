@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNLISTED 5502</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#210b0c;
+    --paper:#eee8dc;
+    --muted:#a58d85;
+    --line:#573031;
+    --accent:#a33b3b;
+    --display:'Barlow Condensed',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+body {
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--paper);
+    font-family:var(--mono);
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:20;
+    opacity:.1;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+button,input,textarea {font:inherit}
+
+.frame {
+    position:fixed;
+    inset:15px;
+    border:1px solid #492526;
+    pointer-events:none;
+    z-index:5;
+}
+
+header {
+    position:absolute;
+    top:35px;
+    left:48px;
+    right:48px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:10;
+}
+
+.brand {
+    font-family:var(--display);
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.brand span {color:var(--muted)}
+
+.header-right {
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+footer {
+    position:fixed;
+    bottom:34px;
+    left:48px;
+    right:48px;
+    border-top:1px solid var(--line);
+    padding-top:15px;
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:2px;
+    z-index:10;
+}
+
+.screen {
+    display:none;
+    min-height:100vh;
+    width:100%;
+    padding:120px 9% 110px;
+    opacity:0;
+    transform:translateY(20px);
+}
+
+.screen.active {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    animation:appear .65s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes appear {
+    to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes titleReveal {
+    to {transform:translateY(0)}
+}
+
+@keyframes cardReveal {
+    from {opacity:0;transform:translateY(18px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.content {
+    width:100%;
+    max-width:1050px;
+    margin:auto;
+}
+
+.hero {text-align:center}
+
+.hero-title {
+    font-family:var(--display);
+    font-size:clamp(150px,27vw,340px);
+    font-weight:900;
+    line-height:.8;
+    letter-spacing:-8px;
+    overflow:hidden;
+}
+
+.hero-title span {
+    display:inline-block;
+    transform:translateY(110%);
+    animation:titleReveal 1s cubic-bezier(.16,1,.3,1) .15s forwards;
+}
+
+.hero-line {
+    width:130px;
+    height:2px;
+    background:var(--accent);
+    margin:35px auto;
+}
+
+.primary-btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:45px;
+    padding:19px 28px;
+    min-width:210px;
+    background:var(--paper);
+    color:var(--bg);
+    border:1px solid var(--paper);
+    font-size:12px;
+    letter-spacing:4px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.primary-btn:hover {
+    background:transparent;
+    color:var(--paper);
+    gap:60px;
+}
+
+.primary-btn span:last-child {font-size:20px}
+
+.section-title {
+    font-family:var(--display);
+    font-size:clamp(65px,10vw,115px);
+    font-weight:900;
+    line-height:.9;
+    letter-spacing:-2px;
+    margin-bottom:25px;
+}
+
+.description {
+    color:#d1bcb1;
+    font-size:17px;
+    line-height:1.7;
+    max-width:600px;
+    margin-bottom:40px;
+}
+
+.field-label {
+    display:block;
+    color:var(--paper);
+    font-size:12px;
+    letter-spacing:3px;
+    margin-bottom:13px;
+}
+
+.input-wrap input,
+.input-wrap textarea {
+    width:100%;
+    background:transparent;
+    border:0;
+    border-bottom:2px solid #8c5b56;
+    outline:none;
+    color:var(--paper);
+    padding:18px 0;
+    font-size:17px;
+    resize:vertical;
+}
+
+.input-wrap textarea {min-height:100px}
+
+input::placeholder,textarea::placeholder {color:#987d76}
+
+.form-actions {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-top:35px;
+}
+
+.back-btn,.submit-btn {
+    padding:18px 25px;
+    font-size:12px;
+    letter-spacing:3px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.back-btn {
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--paper);
+}
+
+.back-btn:hover {background:var(--paper);color:var(--bg)}
+
+.submit-btn {
+    background:var(--paper);
+    color:var(--bg);
+    border:1px solid var(--paper);
+}
+
+.submit-btn:hover {background:transparent;color:var(--paper)}
+
+.status {
+    margin-top:20px;
+    color:#d1bcb1;
+    font-size:12px;
+    min-height:18px;
+}
+
+.panel {
+    width:100%;
+    max-width:1050px;
+    margin:auto;
+}
+
+.panel-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:25px;
+    margin-bottom:35px;
+}
+
+.panel-title {
+    font-family:var(--display);
+    font-size:clamp(65px,9vw,105px);
+    font-weight:900;
+    line-height:.85;
+}
+
+.panel-subtitle {
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:2px;
+    margin-top:12px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gig-card {
+    border:1px solid var(--line);
+    background:#2b1011;
+    overflow:hidden;
+    animation:cardReveal .5s both;
+    transition:border-color .25s,transform .25s;
+}
+
+.gig-card:hover {
+    border-color:#a16a64;
+    transform:translateY(-4px);
+}
+
+.gig-image {
+    width:100%;
+    height:175px;
+    object-fit:cover;
+    display:block;
+    background:#170708;
+}
+
+.gig-placeholder {
+    height:175px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#190809;
+    color:#8f5552;
+    font-family:var(--display);
+    font-size:65px;
+    font-weight:900;
+}
+
+.gig-body {padding:22px}
+
+.gig-name {
+    font-family:var(--display);
+    font-size:34px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.gig-description {
+    color:#bba59b;
+    font-size:12px;
+    line-height:1.8;
+    margin:12px 0 20px;
+    white-space:pre-wrap;
+}
+
+.reward {
+    border-top:1px solid var(--line);
+    padding-top:16px;
+    color:var(--paper);
+    font-size:13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.reward strong {
+    font-family:var(--display);
+    font-size:32px;
+    color:#e6c9a5;
+}
+
+.gig-action {
+    width:100%;
+    margin-top:18px;
+    padding:14px;
+    background:var(--paper);
+    color:var(--bg);
+    border:1px solid var(--paper);
+    cursor:pointer;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.gig-action:hover {
+    background:transparent;
+    color:var(--paper);
+}
+
+.empty {
+    border:1px dashed var(--line);
+    padding:65px 20px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.admin-layout {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+}
+
+.admin-box {
+    background:#2b1011;
+    border:1px solid var(--line);
+    padding:25px;
+}
+
+.admin-box h3 {
+    font-family:var(--display);
+    font-size:35px;
+    margin-bottom:25px;
+}
+
+.admin-field {margin-bottom:22px}
+
+.admin-field input,.admin-field textarea {
+    width:100%;
+    background:#1b0809;
+    border:1px solid var(--line);
+    color:var(--paper);
+    padding:15px;
+    outline:none;
+    font-size:13px;
+}
+
+.admin-field textarea {min-height:95px;resize:vertical}
+
+.admin-field input:focus,.admin-field textarea:focus {
+    border-color:#a16a64;
+}
+
+.admin-field input[type=file] {font-size:11px}
+
+.admin-list-item {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    border-bottom:1px solid var(--line);
+    padding:16px 0;
+    font-size:12px;
+}
+
+.delete-btn {
+    background:transparent;
+    border:1px solid #814040;
+    color:#d98b83;
+    padding:9px 12px;
+    cursor:pointer;
+    font-size:10px;
+}
+
+.delete-btn:hover {background:#692323;color:white}
+
+.admin-actions {
+    display:flex;
+    justify-content:flex-end;
+    margin-top:30px;
+}
+
+@media(max-width:700px) {
+    header {left:28px;right:28px;top:28px}
+    footer {left:28px;right:28px;bottom:27px}
+    .screen {padding:110px 8% 100px}
+    .hero-title {font-size:clamp(140px,35vw,230px);letter-spacing:-5px}
+    .admin-layout {grid-template-columns:1fr}
+    .panel-top {align-items:flex-start;flex-direction:column}
+    .section-title {font-size:76px}
+    .form-actions {flex-wrap:wrap}
+    .back-btn,.submit-btn {padding:16px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame"></div>
+
+<header>
+    <div class="brand">UNLISTED <span>/ 5502</span></div>
+    <div class="header-right">5502</div>
+</header>
+
+<main>
+
+<section class="screen active" id="welcome">
+    <div class="content hero">
+        <h1 class="hero-title"><span>5502</span></h1>
+        <div class="hero-line"></div>
+        <button class="primary-btn" onclick="navigate('identification')">
+            <span>ENTER</span><span>↗</span>
+        </button>
+    </div>
+</section>
+
+<section class="screen" id="identification">
+    <div class="content">
+        <h2 class="section-title">IDENTIFICATION.</h2>
+        <p class="description">Before proceeding, provide your Discord username for identification purposes.</p>
+
+        <form id="usernameForm">
+            <label class="field-label" for="username">DISCORD USERNAME</label>
+            <div class="input-wrap">
+                <input id="username" placeholder="Enter username..." maxlength="40" autocomplete="off" required>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="back-btn" onclick="navigate('welcome')">← RETURN</button>
+                <button class="submit-btn" type="submit">CONTINUE ↗</button>
+            </div>
+            <div class="status" id="usernameStatus"></div>
+        </form>
+    </div>
+</section>
+
+<section class="screen" id="adminLogin">
+    <div class="content">
+        <h2 class="section-title">ADMIN ACCESS.</h2>
+        <p class="description">Enter your administrator password.</p>
+        <form id="adminForm">
+            <label class="field-label" for="adminPassword">PASSWORD</label>
+            <div class="input-wrap">
+                <input id="adminPassword" type="password" placeholder="Enter password..." required>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="back-btn" onclick="navigate('identification')">← RETURN</button>
+                <button class="submit-btn" type="submit">AUTHORIZE ↗</button>
+            </div>
+            <div class="status" id="adminStatus"></div>
+        </form>
+    </div>
+</section>
+
+<section class="screen" id="gigs">
+    <div class="panel">
+        <div class="panel-top">
+            <div>
+                <h2 class="panel-title">AVAILABLE GIGS.</h2>
+                <p class="panel-subtitle">SELECT AN ASSIGNMENT</p>
+            </div>
+            <button class="back-btn" onclick="navigate('welcome')">EXIT ↗</button>
+        </div>
+        <div class="grid" id="gigGrid"></div>
+    </div>
+</section>
+
+<section class="screen" id="admin">
+    <div class="panel">
+        <div class="panel-top">
+            <div>
+                <h2 class="panel-title">CONTROL PANEL.</h2>
+                <p class="panel-subtitle">GIG MANAGEMENT</p>
+            </div>
+            <button class="back-btn" onclick="navigate('welcome')">LOG OUT ↗</button>
+        </div>
+
+        <div class="admin-layout">
+            <div class="admin-box">
+                <h3>CREATE GIG</h3>
+                <form id="gigForm">
+                    <div class="admin-field">
+                        <label class="field-label" for="gigName">GIG NAME</label>
+                        <input id="gigName" maxlength="70" placeholder="Enter gig name" required>
+                    </div>
+
+                    <div class="admin-field">
+                        <label class="field-label" for="gigDescription">DESCRIPTION</label>
+                        <textarea id="gigDescription" maxlength="1000" placeholder="Describe the assignment..." required></textarea>
+                    </div>
+
+                    <div class="admin-field">
+                        <label class="field-label" for="gigReward">ROBUX REWARD</label>
+                        <input id="gigReward" type="number" min="1" max="1000000" placeholder="500" required>
+                    </div>
+
+                    <div class="admin-field">
+                        <label class="field-label" for="gigImage">GIG IMAGE</label>
+                        <input id="gigImage" type="file" accept="image/png,image/jpeg,image/webp">
+                    </div>
+
+                    <button class="submit-btn" type="submit" id="publishButton">PUBLISH GIG ↗</button>
+                    <div class="status" id="gigStatus"></div>
+                </form>
+            </div>
+
+            <div class="admin-box">
+                <h3>MANAGE GIGS</h3>
+                <div id="adminGigList"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>UNLISTED — 5502</footer>
+
+<script>
+const screens = [
+    'welcome',
+    'identification',
+    'adminLogin',
+    'gigs',
+    'admin'
+];
+
+let currentUser = '';
+let isAdmin = false;
+let gigs = JSON.parse(localStorage.getItem('unlisted_gigs') || '[]');
+
+const $ = id => document.getElementById(id);
+
+function navigate(target) {
+    const current = $(screens.find(id => $(id).classList.contains('active')));
+
+    if (!current || !screens.includes(target)) return;
+
+    current.classList.remove('active');
+
+    setTimeout(() => {
+        screens.forEach(id => $(id).classList.remove('active'));
+        $(target).classList.add('active');
+
+        if (target === 'identification') {
+            setTimeout(() => $('username').focus(), 400);
+        }
+
+        if (target === 'adminLogin') {
+            setTimeout(() => $('adminPassword').focus(), 400);
+        }
+
+        if (target === 'gigs') renderGigs();
+        if (target === 'admin') renderAdmin();
+    }, 100);
+}
+
+function saveGigs() {
+    localStorage.setItem('unlisted_gigs', JSON.stringify(gigs));
+}
+
+$('usernameForm').addEventListener('submit', event => {
+    event.preventDefault();
+
+    currentUser = $('username').value.trim();
+
+    if (currentUser.length < 2) {
+        $('usernameStatus').textContent = 'ENTER A VALID USERNAME.';
+        return;
+    }
+
+    if (currentUser.toLowerCase() === 'se.is') {
+        navigate('adminLogin');
+    } else {
+        isAdmin = false;
+        navigate('gigs');
+    }
+});
+
+$('adminForm').addEventListener('submit', event => {
+    event.preventDefault();
+
+    if ($('adminPassword').value === 'unlsei@55') {
+        isAdmin = true;
+        $('adminPassword').value = '';
+        $('adminStatus').textContent = '';
+        navigate('admin');
+    } else {
+        $('adminStatus').textContent = 'INVALID PASSWORD.';
+    }
+});
+
+$('gigForm').addEventListener('submit', async event => {
+    event.preventDefault();
+
+    if (!isAdmin) return;
+
+    const name = $('gigName').value.trim();
+    const description = $('gigDescription').value.trim();
+    const reward = Number($('gigReward').value);
+    const file = $('gigImage').files[0];
+
+    if (!name || !description || !Number.isSafeInteger(reward) || reward < 1 || reward > 1000000) {
+        $('gigStatus').textContent = 'CHECK YOUR GIG DETAILS.';
+        return;
+    }
+
+    if (file && (!file.type.startsWith('image/') || file.size > 1024 * 1024)) {
+        $('gigStatus').textContent = 'IMAGE MUST BE 1 MB OR LESS.';
+        return;
+    }
+
+    const button = $('publishButton');
+    button.disabled = true;
+    button.textContent = 'PUBLISHING...';
+
+    try {
+        let image = '';
+
+        if (file) {
+            image = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        gigs.unshift({
+            id: crypto.randomUUID(),
+            name,
+            description,
+            reward,
+            image
+        });
+
+        saveGigs();
+        $('gigForm').reset();
+        $('gigStatus').textContent = 'GIG PUBLISHED.';
+        renderAdmin();
+    } catch {
+        $('gigStatus').textContent = 'COULD NOT PROCESS IMAGE.';
+    } finally {
+        button.disabled = false;
+        button.textContent = 'PUBLISH GIG ↗';
+    }
+});
+
+function renderGigs() {
+    const grid = $('gigGrid');
+
+    if (!gigs.length) {
+        grid.innerHTML = '<div class="empty">NO ASSIGNMENTS AVAILABLE.</div>';
+        return;
+    }
+
+    grid.innerHTML = gigs.map(gig => `
+        <article class="gig-card">
+            ${gig.image
+                ? `<img class="gig-image" src="${gig.image}" alt="">`
+                : `<div class="gig-placeholder">5502</div>`}
+            <div class="gig-body">
+                <h3 class="gig-name">${escapeHTML(gig.name)}</h3>
+                <p class="gig-description">${escapeHTML(gig.description)}</p>
+                <div class="reward">
+                    <span>REWARD</span>
+                    <strong>${gig.reward.toLocaleString('en-US')} R$</strong>
+                </div>
+                <button class="gig-action" onclick="requestGig('${gig.id}')">VIEW ASSIGNMENT ↗</button>
+            </div>
+        </article>
+    `).join('');
+}
+
+function renderAdmin() {
+    const list = $('adminGigList');
+
+    if (!gigs.length) {
+        list.innerHTML = '<div class="empty">NO GIGS CREATED.</div>';
+        return;
+    }
+
+    list.innerHTML = gigs.map(gig => `
+        <div class="admin-list-item">
+            <div>
+                <strong>${escapeHTML(gig.name)}</strong><br>
+                <span style="color:#a58d85">${gig.reward.toLocaleString('en-US')} R$</span>
+            </div>
+            <button class="delete-btn" onclick="deleteGig('${gig.id}')">DELETE</button>
+        </div>
+    `).join('');
+}
+
+function deleteGig(id) {
+    if (!isAdmin) return;
+    if (!confirm('Delete this gig?')) return;
+
+    gigs = gigs.filter(gig => gig.id !== id);
+    saveGigs();
+    renderAdmin();
+}
+
+function requestGig(id) {
+    const gig = gigs.find(item => item.id === id);
+    if (!gig) return;
+
+    alert(
+        'ASSIGNMENT: ' + gig.name +
+        '\n\nREWARD: ' + gig.reward + ' ROBUX' +
+        '\n\nDiscord username: ' + currentUser +
+        '\n\nContact the organisation to arrange this assignment.'
+    );
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    })[char]);
+}
+</script>
+
+</body>
+</html>
